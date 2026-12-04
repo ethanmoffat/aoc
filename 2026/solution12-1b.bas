@@ -12,7 +12,7 @@ PRINT "Read "; C; " Numbers"; CHR$(7)
 
 CALL sort(nums(), C, stk())
 
-PRINT "Sort complete"
+PRINT "Sort complete"; CHR$(7)
 
 REM goto skips printing array, comment for debug
 GOTO SkipOutput 
@@ -60,14 +60,14 @@ REM Done: REM for debugging vals/cnts along the way
     FOR i = 0 TO 2
         PRINT vals(i);"/";cnts(i);"; ";
     NEXT i
-    PRINT CHR$(7)
+    PRINT
 Done:
 NEXT ndx
 
 EndLoop:
-PRINT "vals=";vals(0);",";vals(1);",";vals(2);CHR$(7)
+PRINT "vals=";vals(0);",";vals(1);",";vals(2)
 answer=vals(0)*vals(1)*vals(2)
-PRINT "answer=";answer;CHR$(7)
+PRINT "answer=";answer
 
 END
 
