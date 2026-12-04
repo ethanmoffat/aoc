@@ -1,0 +1,6 @@
+inputs/
+backups/
+.aoc-session
+floppybuild.local.yaml
+*.dsk
+__pycache__/
