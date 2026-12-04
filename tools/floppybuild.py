@@ -148,6 +148,9 @@ def add_files(image_path, files, assume_yes, dry_run, binary=False, file_type=No
         data = path.read_bytes()
         if not binary:
             data = data.replace(b"\r\n", b"\r").replace(b"\n", b"\r")
+            # MS BASIC drops a final line that isn't CR-terminated.
+            if data and not data.endswith(b"\r"):
+                data += b"\r"
         default_type, default_creator = UNKNOWN_CODES if binary else EXTENSION_CODES.get(path.suffix.lower(), TEXT_CODES)
         codes = (file_type or default_type, creator or default_creator)
         action = image.add_file(path.name, data, *codes)

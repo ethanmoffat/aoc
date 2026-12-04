@@ -65,7 +65,7 @@ Example: `python tools/floppybuild.py download 2026 2 --add`
 
 Adds files to the image, replacing any with the same name. All other files, folders and the volume name are kept. Filenames must be 31 characters or fewer and must not contain `:`.
 
-By default each file is treated as text: line endings are converted to CR, and type/creator come from the extension:
+By default each file is treated as text: line endings are converted to CR, a final CR is added if missing (MS BASIC ignores an unterminated last line), and type/creator come from the extension:
 
 | Extension | Type/creator | Opens in |
 |---|---|---|
